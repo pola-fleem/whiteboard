@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root { --bg:#f4f5f7; --panel:#fff; --line:#dfe2e8; --ink:#1b1f29; --dim:#6b7385; --acc:#2f6bff; color-scheme: light; }
+:root[data-theme="dark"] { --bg:#14171f; --panel:#1d212c; --line:#2b3140; --ink:#e8eaf0; --dim:#8d96ab; --acc:#6e97ff; color-scheme: dark; }
+@theme inline {
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-line: var(--line);
+  --color-ink: var(--ink); --color-dim: var(--dim); --color-acc: var(--acc);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html, body, #root { height: 100%; margin: 0; }
+#root { height: 100dvh; } /* phone browsers: the address bar must not hide the bottom bar */
+body { overscroll-behavior: none; }
+button, label, input { touch-action: manipulation; } /* no double-tap zoom on controls */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; min-width: 44px; }
+  input:not([type="range"]) { font-size: 16px; } /* iOS zooms the page into smaller inputs */
+}
+body { @apply bg-bg text-ink text-[15px] leading-snug select-none; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+.btn {
+  @apply bg-panel text-ink border border-line rounded-lg px-3 py-1.5 cursor-pointer
+    transition-[transform,border-color,color] duration-150 hover:border-dim active:scale-[0.96];
+  transition-timing-function: var(--ease-out-strong);
+}
+.btn[aria-pressed="true"] { @apply border-acc text-acc; }
+.btn-primary { @apply bg-acc border-acc text-white hover:border-acc; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
